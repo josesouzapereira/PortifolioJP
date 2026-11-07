@@ -1,0 +1,674 @@
+[
+  {
+    "original": "fotos_01.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3994617,
+    "variants": [
+      {
+        "file": "fotos_01-480.webp",
+        "bytes": 19330,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_01-960.webp",
+        "bytes": 71940,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_01-1600.webp",
+        "bytes": 179736,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_01-2400.webp",
+        "bytes": 605998,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_02.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 2439153,
+    "variants": [
+      {
+        "file": "fotos_02-480.webp",
+        "bytes": 3000,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_02-960.webp",
+        "bytes": 7416,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_02-1600.webp",
+        "bytes": 16516,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_02-2400.webp",
+        "bytes": 99060,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_03.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 5543392,
+    "variants": [
+      {
+        "file": "fotos_03-480.webp",
+        "bytes": 47462,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_03-960.webp",
+        "bytes": 185144,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_03-1600.webp",
+        "bytes": 487402,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_03-2400.webp",
+        "bytes": 1221982,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_04.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 5010503,
+    "variants": [
+      {
+        "file": "fotos_04-480.webp",
+        "bytes": 44770,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_04-960.webp",
+        "bytes": 188268,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_04-1600.webp",
+        "bytes": 510044,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_04-2400.webp",
+        "bytes": 1324626,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_05.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3991642,
+    "variants": [
+      {
+        "file": "fotos_05-480.webp",
+        "bytes": 29332,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_05-960.webp",
+        "bytes": 96480,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_05-1600.webp",
+        "bytes": 221104,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_05-2400.webp",
+        "bytes": 659212,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_06.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3948512,
+    "variants": [
+      {
+        "file": "fotos_06-480.webp",
+        "bytes": 23268,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_06-960.webp",
+        "bytes": 84756,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_06-1600.webp",
+        "bytes": 216060,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_06-2400.webp",
+        "bytes": 686868,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_07.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3809083,
+    "variants": [
+      {
+        "file": "fotos_07-480.webp",
+        "bytes": 26682,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_07-960.webp",
+        "bytes": 91882,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_07-1600.webp",
+        "bytes": 233068,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_07-2400.webp",
+        "bytes": 647578,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_08.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3374590,
+    "variants": [
+      {
+        "file": "fotos_08-480.webp",
+        "bytes": 24156,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_08-960.webp",
+        "bytes": 56738,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_08-1600.webp",
+        "bytes": 107590,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_08-2400.webp",
+        "bytes": 457772,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_09.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3277465,
+    "variants": [
+      {
+        "file": "fotos_09-480.webp",
+        "bytes": 14868,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_09-960.webp",
+        "bytes": 33846,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_09-1600.webp",
+        "bytes": 68586,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_09-2400.webp",
+        "bytes": 405070,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_10.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3440132,
+    "variants": [
+      {
+        "file": "fotos_10-480.webp",
+        "bytes": 25198,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_10-960.webp",
+        "bytes": 64506,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_10-1600.webp",
+        "bytes": 132500,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_10-2400.webp",
+        "bytes": 484054,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_11.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3785557,
+    "variants": [
+      {
+        "file": "fotos_11-480.webp",
+        "bytes": 31494,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_11-960.webp",
+        "bytes": 91018,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_11-1600.webp",
+        "bytes": 212354,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_11-2400.webp",
+        "bytes": 698570,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_12.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3854884,
+    "variants": [
+      {
+        "file": "fotos_12-480.webp",
+        "bytes": 34524,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_12-960.webp",
+        "bytes": 97008,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_12-1600.webp",
+        "bytes": 215376,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_12-2400.webp",
+        "bytes": 670570,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_13.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3623097,
+    "variants": [
+      {
+        "file": "fotos_13-480.webp",
+        "bytes": 30052,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_13-960.webp",
+        "bytes": 79372,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_13-1600.webp",
+        "bytes": 160392,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_13-2400.webp",
+        "bytes": 524950,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_14.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 4152797,
+    "variants": [
+      {
+        "file": "fotos_14-480.webp",
+        "bytes": 41830,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_14-960.webp",
+        "bytes": 126952,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_14-1600.webp",
+        "bytes": 286910,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_14-2400.webp",
+        "bytes": 807228,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_15.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3086567,
+    "variants": [
+      {
+        "file": "fotos_15-480.webp",
+        "bytes": 22800,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_15-960.webp",
+        "bytes": 62510,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_15-1600.webp",
+        "bytes": 130448,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_15-2400.webp",
+        "bytes": 442500,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_16.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3804554,
+    "variants": [
+      {
+        "file": "fotos_16-480.webp",
+        "bytes": 24260,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_16-960.webp",
+        "bytes": 67794,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_16-1600.webp",
+        "bytes": 152034,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_16-2400.webp",
+        "bytes": 578626,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_17.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3654824,
+    "variants": [
+      {
+        "file": "fotos_17-480.webp",
+        "bytes": 25984,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_17-960.webp",
+        "bytes": 69578,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_17-1600.webp",
+        "bytes": 149114,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_17-2400.webp",
+        "bytes": 538366,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_18.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3683471,
+    "variants": [
+      {
+        "file": "fotos_18-480.webp",
+        "bytes": 26438,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_18-960.webp",
+        "bytes": 73680,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_18-1600.webp",
+        "bytes": 151082,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_18-2400.webp",
+        "bytes": 528928,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_19.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 2932214,
+    "variants": [
+      {
+        "file": "fotos_19-480.webp",
+        "bytes": 22096,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_19-960.webp",
+        "bytes": 47022,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_19-1600.webp",
+        "bytes": 94076,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_19-2400.webp",
+        "bytes": 403212,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_20.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3114999,
+    "variants": [
+      {
+        "file": "fotos_20-480.webp",
+        "bytes": 20994,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_20-960.webp",
+        "bytes": 61892,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_20-1600.webp",
+        "bytes": 141032,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_20-2400.webp",
+        "bytes": 482210,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "original": "fotos_21.jpg",
+    "width": 6000,
+    "height": 4000,
+    "originalBytes": 3830150,
+    "variants": [
+      {
+        "file": "fotos_21-480.webp",
+        "bytes": 20876,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "file": "fotos_21-960.webp",
+        "bytes": 67676,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "file": "fotos_21-1600.webp",
+        "bytes": 210394,
+        "width": 1600,
+        "height": 1067
+      },
+      {
+        "file": "fotos_21-2400.webp",
+        "bytes": 700130,
+        "width": 2400,
+        "height": 1600
+      }
+    ]
+  }
+]

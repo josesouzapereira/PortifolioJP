@@ -1,0 +1,21 @@
+▶ Interações da V3 em DOM simulado
+  ✔ Cinco entradas no arquivo e no menu (1.77796ms)
+  ✔ Menu abre, bloqueia rolagem e recebe foco (10.218212ms)
+  ✔ Foco atualiza a prévia e Tab circula no diálogo (11.841508ms)
+  ✔ Escape fecha e restaura foco e rolagem (18.276747ms)
+  ✔ Touch seleciona antes de navegar (57.807055ms)
+  ✔ Todas as coleções renderizam as fotografias corretas (89.061688ms)
+  ✔ Lightbox: setas, limites, rótulos e retorno de foco (36.1665ms)
+  ✔ Coleção com uma fotografia não navega fora dos limites (37.330294ms)
+  ✔ Rota inválida volta ao arquivo e contato continua disponível (18.41883ms)
+  ✔ Falha de imagem tem mensagem, sem substituição de autoria (3.073312ms)
+  ✔ Fechamento animado mantém bloqueio até a saída terminar (555.755962ms)
+✔ Interações da V3 em DOM simulado (845.610804ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 849.35714
