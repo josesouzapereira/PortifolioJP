@@ -35,7 +35,7 @@ Para atualizar js/site.js apos editar os scripts, execute node scripts/browser.m
 - `js/dialogs.js`: ciclo dos diálogos, bloqueio de rolagem e retorno de foco.
 - `js/motion.js`: revelações, progresso e cursor contextual.
 
-O Instagram foi preservado da V2: `https://www.instagram.com/pietro.archives`. `site.email` está vazio porque nenhum e-mail foi fornecido. Ao preencher, o link aparece automaticamente. Nenhuma data de captura é exibida; veja a divergência de metadados em `docs/AUDITORIA.md`.
+O Instagram foi preservado da V2: `https://www.instagram.com/pietro.archive`. `site.email` está vazio porque nenhum e-mail foi fornecido. Ao preencher, o link aparece automaticamente. Nenhuma data de captura é exibida; veja a divergência de metadados em `docs/AUDITORIA.md`.
 
 ## Adicionar fotografias
 

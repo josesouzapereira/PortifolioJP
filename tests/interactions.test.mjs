@@ -52,7 +52,7 @@ test('Interações da V3 em DOM simulado',async t=>{
   window.location.hash='#colecao/presencas';await tick();$('#collection-view [data-photo]').click();assert($('[data-previous]').disabled);assert($('[data-next]').disabled);$('[data-close-lightbox]').click();await tick();
  });
  await t.test('Rota inválida volta ao arquivo e contato continua disponível',async()=>{
-  window.location.hash='#colecao/inexistente';await tick();assert(!$('#home-view').hidden);assert($('#collection-view').hidden);assert.equal(window.lastScrolled,'arquivo');assert.equal($('[data-instagram]').href,'https://www.instagram.com/pietro.archives');assert($('#email-link').hidden);
+  window.location.hash='#colecao/inexistente';await tick();assert(!$('#home-view').hidden);assert($('#collection-view').hidden);assert.equal(window.lastScrolled,'arquivo');assert.equal($('[data-instagram]').href,'https://www.instagram.com/pietro.archive');assert($('#email-link').hidden);
  });
  await t.test('Falha de imagem tem mensagem, sem substituição de autoria',()=>{
   $('[data-frame="materia"]').click();assert.equal($('.lighttable-image').getAttribute('href'),'#colecao/materia');assert.equal($('[data-frame="materia"]').getAttribute('aria-pressed'),'true');

@@ -1,7 +1,7 @@
 // Fonte única do conteúdo. Nomes abaixo são títulos editoriais, não nomes de ensaios.
 export const site = {
-  name: 'José Pietro', instagram: 'https://www.instagram.com/pietro.archives',
-  instagramLabel: '@pietro.archives', email: '',
+  name: 'José Pietro', instagram: 'https://www.instagram.com/pietro.archive',
+  instagramLabel: '@pietro.archive', email: '',
   about: 'Sou José Pietro. Encontro na fotografia uma forma de observar o que acontece ao redor — os gestos espontâneos, a luz que muda, as pessoas e os lugares que carregam histórias.'
 };
 const records = [
