@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('jp-intro')&&!location.hash.startsWith('#colecao/'))document.documentElement.classList.add('intro')}catch(e){}</script>
   <meta name="theme-color" content="#080808">
   <meta name="description" content="José Pietro — O arquivo do olhar. Fotografia e narrativa visual em cinco coleções: Presenças, Lugares, Matéria, Imaginário e Atmosferas.">
   <title>JOSÉ PIETRO® — O arquivo do olhar</title>
@@ -12,6 +13,7 @@
   <script defer src="js/site.js"></script>
 </head>
 <body class="exhibition portfolio">
+  <div class="preloader" aria-hidden="true"><span class="mono preloader-meta">JOSÉ PIETRO® / O ARQUIVO DO OLHAR</span><span class="preloader-count" data-count>000</span><span class="mono preloader-foot">ABRINDO O ARQUIVO</span></div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <div class="progress" aria-hidden="true"></div>
   <header class="site-header">
@@ -89,6 +91,13 @@
             </button>
             <figcaption class="mono">005 / QUASE CÉU</figcaption>
           </figure>
+        </div>
+      </section>
+      <section id="sequencia" class="reel" aria-labelledby="reel-title" hidden>
+        <div class="reel-pin">
+          <div class="reel-head mono"><span>SEQUÊNCIA / ORDEM DE CAPTURA</span><span><b data-reel-count>001 / <span id="reel-count-total">021</span></b></span></div>
+          <div class="reel-scroller" tabindex="0" role="region" aria-label="Sequência horizontal de fotografias"><div class="reel-track" id="reel-track" role="list"></div></div>
+          <div class="reel-bar" aria-hidden="true"><i></i></div>
         </div>
       </section>
       <section id="arquivo" class="archive section-pad" aria-labelledby="archive-title">
