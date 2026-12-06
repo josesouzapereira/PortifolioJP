@@ -1,6 +1,8 @@
 import {site,photos,collections,photoById,collectionById,imagePath,imageSet} from './data.js';
 import {openDialog,closeDialog,bindDialog} from './dialogs.js';
 import {setupMotion} from './motion.js';
+import {flipIn,flipOut} from './flip.js';
+import {createHeroGL} from './hero-gl.js';
 const $=selector=>document.querySelector(selector);
 const escapeHTML = value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count = n=>`${String(n).padStart(2,'0')} ${n===1?'FOTOGRAFIA':'FOTOGRAFIAS'}`;
@@ -24,7 +26,7 @@ if(lighttable){
   const frameCaption=$('[data-frame-caption]');
   const frameCollection=$('[data-frame-collection]');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  let activeFrame=collections[0],cut;
+  let activeFrame=collections[0],cut,heroGL,heroGLTried=false;
 
   lighttable.innerHTML=collections.map((collection,index)=>`<button type="button" data-frame="${collection.id}" aria-pressed="${index===0}"><img src="${imagePath(collection.cover,480)}" alt="" width="480" height="320"><span class="mono"><b>${collection.number}</b> ${collection.name}</span></button>`).join('');
   frame.href=`#colecao/${activeFrame.id}`;
@@ -35,17 +37,25 @@ if(lighttable){
     lighttable.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed','false');
     button.setAttribute('aria-pressed','true');
 
+    const previousUrl=imagePath(activeFrame.cover,1600);
     activeFrame=collectionById(button.dataset.frame);
     const photo=photoById(activeFrame.cover);
-    frameImage.srcset=imageSet(photo.id);
-    frameImage.src=imagePath(photo.id,1600);
+    const applyPhoto=()=>{
+      frameImage.srcset=imageSet(photo.id);
+      frameImage.src=imagePath(photo.id,1600);
+      frame.querySelector('.image-error')?.replaceWith(frameImage);
+      return frameImage.decode?.().catch(()=>{});
+    };
     frameImage.alt=photo.alt;
-    frame.querySelector('.image-error')?.replaceWith(frameImage);
     frame.href=`#colecao/${activeFrame.id}`;
     frame.setAttribute('aria-label',`Abrir coleção ${activeFrame.name}`);
     frameCaption.textContent=`${String(photo.id).padStart(3,'0')} / ${photo.title.toUpperCase()}`;
     frameCollection.textContent=`${activeFrame.number} / ${activeFrame.name.toUpperCase()}`;
     cut?.cancel();
+    if(!reducedMotion.matches && !heroGLTried){heroGLTried=true;try{heroGL=createHeroGL(frame);}catch{heroGL=null;}}
+    const glRun=!reducedMotion.matches && heroGL ? heroGL.go(previousUrl,imagePath(photo.id,1600),applyPhoto) : null;
+    if(glRun)return;
+    applyPhoto();
     if(!reducedMotion.matches && shutter.animate){
       cut=shutter.animate(
         [{transform:'translateX(0)'},{transform:'translateX(102%)'}],
@@ -55,6 +65,8 @@ if(lighttable){
   });
 }
 const motion=setupMotion();
+// Import dinâmico: GSAP/Lenis só são avaliados com movimento permitido (e nunca no ambiente de testes).
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)import('./scroll-fx.js').then(m=>m.initScrollFx()).catch(()=>{});
 const menu=$('#menu'),menuToggle=$('[data-open-menu]');
 let selected, touchPrimed;
 function selectCategory(id){
@@ -104,7 +116,7 @@ async function route(){
   const c=collectionById(id);
   if(c){
     currentCollection=c;renderCollection(c);$('#home-view').hidden=true;$('#collection-view').hidden=false;
-    document.title=`${c.name} — José Pietro®`;instantScroll(0);$('#collection-title').focus({preventScroll:true});
+    document.title=`${c.name} — José Pietro®`;instantScroll(0);document.dispatchEvent(new Event('collection:rendered'));$('#collection-title').focus({preventScroll:true});
   }else{
     const wasCollection=Boolean(currentCollection);currentCollection=null;$('#home-view').hidden=false;$('#collection-view').hidden=true;
     document.title='JOSÉ PIETRO® — O arquivo do olhar';
@@ -129,11 +141,20 @@ document.addEventListener('click',event=>{
   const button=event.target.closest('[data-photo]');if(!button)return;
   const c=collectionById(button.dataset.context);activeIds=c?c.photos:photos.map(p=>p.id);activeIndex=activeIds.indexOf(Number(button.dataset.photo));
   if(activeIndex<0)return;renderLightbox();$('#cursor').classList.remove('visible');openDialog(lightbox,$('[data-close-lightbox]'));
+  flipIn(lightbox,button.querySelector('img'),$('.lightbox-image img'));
 });
-$('[data-close-lightbox]').addEventListener('click',()=>closeDialog(lightbox));
+async function closeLightbox(){
+  if(!lightbox.open)return;
+  const source=document.querySelector(`[data-photo="${activeIds[activeIndex]}"] img`);
+  const flight=flipOut(lightbox,$('.lightbox-image img'),source);
+  if(flight)await flight.finished;
+  await closeDialog(lightbox);
+  flight?.cleanup();
+}
+$('[data-close-lightbox]').addEventListener('click',closeLightbox);
 $('[data-previous]').addEventListener('click',()=>movePhoto(-1));
 $('[data-next]').addEventListener('click',()=>movePhoto(1));
-bindDialog(lightbox,()=>closeDialog(lightbox));
+bindDialog(lightbox,closeLightbox);
 lightbox.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();movePhoto(-1);}if(event.key==='ArrowRight'){event.preventDefault();movePhoto(1);}});
 let swipe=null;
 $('.lightbox-image').addEventListener('pointerdown',event=>{if(event.pointerType==='touch')swipe={x:event.clientX,y:event.clientY};});

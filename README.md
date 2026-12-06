@@ -1,6 +1,6 @@
 # JOSÉ PIETRO® — O arquivo do olhar / V3
 
-Portfólio estático em português brasileiro. HTML, CSS e módulos JavaScript; sem framework, CDN ou dependência de execução. As 21 fotografias originais estão representadas, sem geração por IA, recorte ou filtros de apresentação. Os títulos são editoriais.
+Portfólio estático em português brasileiro. HTML, CSS e módulos JavaScript, empacotados com esbuild em um único `js/site.js` (inclui GSAP e Lenis; sem CDN e sem servidor). Com `prefers-reduced-motion` ativo, a camada de movimento nem é carregada. As 21 fotografias originais estão representadas, sem geração por IA, recorte ou filtros de apresentação. Os títulos são editoriais.
 
 ## Executar localmente
 
@@ -24,7 +24,7 @@ No modo HTTP, abra http://localhost:8000.
 
 Não há servidor de aplicação, variáveis secretas ou banco de dados. As coleções usam fragmentos, como `#colecao/atmosferas`; não exigem regras de redirecionamento. `arquivo.html` oferece as 21 fotos sem JavaScript.
 
-Para atualizar js/site.js apos editar os scripts, execute node scripts/browser.mjs.
+Depois de editar qualquer arquivo em `js/`, rode `npm run build` para regenerar `js/site.js` (o arquivo gerado é versionado para o GitHub Pages servir direto da raiz). `npm run dev` recompila a cada alteração.
 
 ## Editar conteúdo
 
@@ -34,6 +34,9 @@ Para atualizar js/site.js apos editar os scripts, execute node scripts/browser.m
 - `js/app.js`: menu, roteamento e galeria ampliada.
 - `js/dialogs.js`: ciclo dos diálogos, bloqueio de rolagem e retorno de foco.
 - `js/motion.js`: revelações, progresso e cursor contextual.
+- `js/scroll-fx.js`: scroll suave (Lenis), letreiros guiados pela velocidade do scroll e animações com ScrollTrigger.
+- `js/flip.js`: transição da miniatura até o lightbox (e de volta).
+- `js/hero-gl.js`: transição WebGL (displacement + RGB split) entre coleções no hero; sem WebGL, cai no wipe em CSS.
 
 O Instagram foi preservado da V2: `https://www.instagram.com/pietro.archive`. `site.email` está vazio porque nenhum e-mail foi fornecido. Ao preencher, o link aparece automaticamente. Nenhuma data de captura é exibida; veja a divergência de metadados em `docs/AUDITORIA.md`.
 

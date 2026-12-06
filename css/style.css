@@ -970,3 +970,31 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none}dialog::backdr
 .collection-head h1, .cover-intro h2, .collection-end h2 { word-spacing: .16em; }
 .cover-inner h1 { word-spacing: .08em; }
 .exhibition .hero-lighttable #hero-title { margin-bottom: -.05em; }
+
+/* Lenis (scroll suave) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Letreiros passam a ser conduzidos pelo GSAP quando a camada de movimento está ativa */
+.fx-on .cover-tape-track, .fx-on .signal-track { animation: none; }
+
+/* Manifesto: deslocamento por scroll via variável (não disputa o transform do .reveal) */
+.manifesto { overflow-x: clip; }
+.manifesto .line { translate: var(--sx, 0) 0; }
+.manifesto .outline {
+  width: fit-content;
+  background: linear-gradient(90deg, var(--paper) calc(var(--fill, 0) * 1%), transparent calc(var(--fill, 0) * 1%));
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* Hero: canvas WebGL da transição entre coleções */
+.lighttable-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; opacity: 0; pointer-events: none; }
+.lighttable-gl.on { opacity: 1; }
+.lighttable-open { z-index: 2; }
+
+/* Lightbox: clone da miniatura usado na transição */
+.flip-ghost { position: absolute; z-index: 5; pointer-events: none; transform-origin: 50% 50%; will-change: transform; }
+.manifesto .outline { padding-block: .16em; margin-block: -.16em; } /* o fundo recortado no texto também cobre os acentos */
+.manifesto .small-line { word-spacing: .05em; }
