@@ -34,7 +34,9 @@ Depois de editar qualquer arquivo em `js/`, rode `npm run build` para regenerar 
 - `js/app.js`: menu, roteamento e galeria ampliada.
 - `js/dialogs.js`: ciclo dos diálogos, bloqueio de rolagem e retorno de foco.
 - `js/motion.js`: revelações, progresso e cursor contextual.
-- `js/scroll-fx.js`: scroll suave (Lenis), letreiros guiados pela velocidade do scroll e animações com ScrollTrigger.
+- `js/scroll-fx.js`: scroll suave (Lenis), letreiros guiados pela velocidade do scroll, títulos revelados por palavra, galeria horizontal fixa (`#sequencia`) e animações com ScrollTrigger. Sem JS ou com movimento reduzido, a galeria vira um carrossel horizontal nativo com snap.
+- `js/intro.js`: preloader e coreografia de entrada da capa (1ª visita da sessão; a classe `intro` vem de um script inline no `<head>`).
+- `js/cursor.js`: anel de cursor com estados e botões magnéticos (só mouse/trackpad).
 - `js/flip.js`: transição da miniatura até o lightbox (e de volta).
 - `js/hero-gl.js`: transição WebGL (displacement + RGB split) entre coleções no hero; sem WebGL, cai no wipe em CSS.
 

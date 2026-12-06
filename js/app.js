@@ -13,6 +13,15 @@ const image = (id,sizes,loading='lazy')=>{
 const type = name=>`<span class="type-shift"><span class="upright">${name}</span><span class="italic" aria-hidden="true">${name}</span></span>`;
 $('#archive-list').innerHTML=collections.map(c=>`<a class="archive-row" href="#colecao/${c.id}" aria-label="${c.name}, ${count(c.photos.length)}"><span class="mono">${c.number}</span><span class="archive-thumb">${image(c.cover,'(max-width:700px) 24vw, 15vw')}</span><div><h3>${type(c.name)}</h3><span class="mono archive-count">${count(c.photos.length)}</span></div><span class="row-arrow" aria-hidden="true">↗</span></a>`).join('');
 $('#menu-list').innerHTML=collections.map((c,i)=>`<a class="menu-item" data-category="${c.id}" href="#colecao/${c.id}" style="--i:${i}"><span class="mono">${c.number}</span>${type(c.name)}</a>`).join('');
+const pad3=n=>String(n).padStart(3,'0');
+const reelTrack=$('#reel-track');
+if(reelTrack){
+  reelTrack.innerHTML=`<div class="reel-title" role="listitem"><h2 id="reel-title">O arquivo,<br><em>em ordem.</em></h2><p>Role para atravessar as ${photos.length} fotografias.</p></div>`
+    +photos.map(p=>`<figure class="reel-item" role="listitem"><span class="reel-no" aria-hidden="true">${pad3(p.id)}</span><button class="photo-button" data-photo="${p.id}" aria-label="Ampliar fotografia: ${escapeHTML(p.title)}">${image(p.id,'(max-width:700px) 78vw, 44vw')}<span class="photo-plus" aria-hidden="true">↗</span></button><figcaption><span>${pad3(p.id)} / ${p.title.toUpperCase()}</span></figcaption></figure>`).join('')
+    +`<a class="reel-end" href="#arquivo" role="listitem"><span class="mono">FIM DA SEQUÊNCIA</span><b>Entre as <em>coleções ↗</em></b></a>`;
+  $('#reel-count-total').textContent=pad3(photos.length);
+  $('#sequencia').hidden=false;
+}
 $('#about-text').textContent=site.about;
 document.querySelectorAll('[data-instagram]').forEach(a=>a.href=site.instagram);
 document.querySelectorAll('[data-instagram-label]').forEach(a=>a.textContent=site.instagramLabel);
@@ -118,7 +127,7 @@ async function route(){
     currentCollection=c;renderCollection(c);$('#home-view').hidden=true;$('#collection-view').hidden=false;
     document.title=`${c.name} — José Pietro®`;instantScroll(0);document.dispatchEvent(new Event('collection:rendered'));$('#collection-title').focus({preventScroll:true});
   }else{
-    const wasCollection=Boolean(currentCollection);currentCollection=null;$('#home-view').hidden=false;$('#collection-view').hidden=true;
+    const wasCollection=Boolean(currentCollection);currentCollection=null;$('#home-view').hidden=false;$('#collection-view').hidden=true;document.dispatchEvent(new Event('home:shown'));
     document.title='JOSÉ PIETRO® — O arquivo do olhar';
     const anchors={'#inicio':'inicio','#arquivo':'arquivo','#manifesto':'manifesto','#sobre':'sobre','#contato':'contato'};
     const target=document.getElementById(anchors[location.hash]||(id?'arquivo':'inicio'));
@@ -165,5 +174,10 @@ document.addEventListener('error',event=>{
   const img=event.target;if(img.tagName!=='IMG')return;
   const notice=document.createElement('span');notice.className='image-error';notice.setAttribute('role','status');notice.textContent='Não foi possível carregar esta fotografia. Atualize a página para tentar novamente.';img.replaceWith(notice);
 },true);
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{
+  // View Transitions API (Chrome/Edge/Safari 18+): cortina entre home e coleções. Sem suporte, troca direta.
+  const toCollection=location.hash.startsWith('#colecao/');
+  if(document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches && (toCollection||currentCollection))document.startViewTransition(()=>route());
+  else route();
+});
 route();
