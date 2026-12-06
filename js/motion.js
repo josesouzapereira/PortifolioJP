@@ -3,7 +3,7 @@ export function setupMotion() {
   const fine=matchMedia('(hover: hover) and (pointer: fine)');
   const cursor=document.querySelector('#cursor');
   const progress=document.querySelector('.progress');
-  const hero=document.querySelector('.hero');
+  const hero=document.querySelector('.portfolio-cover');
   let heroTop=0,heroTravel=0;
   const measureHero=()=>{
     if(!hero || hero.closest('[hidden]'))return;
