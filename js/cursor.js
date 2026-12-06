@@ -24,7 +24,7 @@ export function initCursor() {
   document.documentElement.addEventListener('pointerenter', () => ring.classList.add('on'));
 
   // Magnetismo: o elemento acompanha o mouse por perto e volta com mola.
-  document.querySelectorAll('.menu-toggle, .cover-links a, .text-link, .contact-links a').forEach(el => {
+  document.querySelectorAll('.menu-toggle, .lt-links a, .text-link, .contact-links a').forEach(el => {
     const toX = gsap.quickTo(el, 'x', {duration: .5, ease: 'power3'});
     const toY = gsap.quickTo(el, 'y', {duration: .5, ease: 'power3'});
     el.addEventListener('pointermove', event => {

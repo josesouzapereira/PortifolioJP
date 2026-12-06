@@ -27,7 +27,7 @@ export function initScrollFx() {
     const originals = [...signal.children];
     while (signal.scrollWidth < innerWidth * 2.2) originals.forEach(el => signal.append(el.cloneNode(true)));
   }
-  document.querySelectorAll('.cover-tape-track, .signal-track').forEach(track => {
+  document.querySelectorAll('.signal-track').forEach(track => {
     tweens.push(gsap.to(track, {xPercent: -50, duration: track.matches('.signal-track') ? 40 : 16, ease: 'none', repeat: -1}));
   });
   const drive = {v: 1};
