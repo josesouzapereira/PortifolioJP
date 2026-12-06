@@ -295,17 +295,9 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none}dialog::backdr
 .exhibition .archive-row { background: #101010; }
 .exhibition .archive-row:is(:hover, :focus-visible) { background: #5700ad; }
 .exhibition .about { background: #e5d6ff; }
-.exhibition .hero-photo img,
-.exhibition .field-card img,
 .exhibition .manifesto-inset img,
-.exhibition .archive-thumb img,
-.exhibition .about-photo img {
-  filter: grayscale(1);
-  transition: filter .4s ease, transform .4s var(--ease);
-}
-.exhibition .field-card:is(:hover, :focus-visible) img,
-.exhibition .archive-row:is(:hover, :focus-visible) img {
-  filter: grayscale(1) contrast(1.2);
+.exhibition .archive-thumb img {
+  transition: transform .4s var(--ease);
 }
 @media (min-width: 701px) {
   .exhibition .hero-stage {
@@ -694,16 +686,17 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none}dialog::backdr
   display: block;
   position: relative;
   overflow: hidden;
-  height: clamp(255px, 48svh, 620px);
+  aspect-ratio: 3 / 2;
+  max-height: 72svh;
+  width: 100%;
   border: 1px solid #b668ff;
-  background: #1b1026;
+  background: #0d0d0d;
 }
 .lighttable-image img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.13) brightness(.83);
+  object-fit: contain;
 }
 .lighttable-shutter {
   position: absolute;
@@ -761,8 +754,11 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none}dialog::backdr
   width: 100%;
   height: 40px;
   object-fit: cover;
-  filter: grayscale(1);
+  opacity: .62;
+  transition: opacity .3s ease;
 }
+.lighttable-strip button:hover img,
+.lighttable-strip button[aria-pressed="true"] img { opacity: 1; }
 .lighttable-strip button .mono { font-size: clamp(10px, 1.04vw, 14px); overflow-wrap: anywhere; }
 .lighttable-strip button b { color: #d6a9ff; }
 .lighttable-strip button:hover { border-color: #b668ff; }
@@ -772,9 +768,6 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none}dialog::backdr
 }
 .exhibition .hero-lighttable .hero-bottom { margin-top: 12px; padding: 12px 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .lighttable-image img {
-    transform: translate(calc(var(--pointer-x) * -22px), calc(var(--scroll-depth) * 22px + var(--pointer-y) * -14px)) scale(1.14);
-  }
   .exhibition .hero-lighttable #hero-title {
     animation: lighttable-title .65s var(--ease) both;
   }
@@ -784,7 +777,7 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none}dialog::backdr
 }
 @media (max-width: 700px) {
   .exhibition .hero-lighttable #hero-title { font-size: clamp(30px, 10vw, 70px); }
-  .lighttable-image { height: clamp(215px, 42svh, 400px); }
+  .lighttable-image { max-height: none; }
   .lighttable-strip:not([hidden]) {
     grid-template-columns: repeat(5, minmax(69px, 1fr));
     overflow-x: auto;
@@ -970,3 +963,38 @@ dialog{border:0;padding:0;margin:0;max-width:none;max-height:none}dialog::backdr
   .character-sprite, .character-stage::after { animation: none; }
   .character-motion { display: none; }
 }
+
+/* Tipografia — o tracking negativo dos títulos também come o espaço entre palavras. */
+.exhibition .hero-lighttable #hero-title,
+.manifesto h2, .archive-heading h2, .about-copy h2, .contact h2,
+.collection-head h1, .cover-intro h2, .collection-end h2 { word-spacing: .16em; }
+.cover-inner h1 { word-spacing: .08em; }
+.exhibition .hero-lighttable #hero-title { margin-bottom: -.05em; }
+
+/* Lenis (scroll suave) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Letreiros passam a ser conduzidos pelo GSAP quando a camada de movimento está ativa */
+.fx-on .cover-tape-track, .fx-on .signal-track { animation: none; }
+
+/* Manifesto: deslocamento por scroll via variável (não disputa o transform do .reveal) */
+.manifesto { overflow-x: clip; }
+.manifesto .line { translate: var(--sx, 0) 0; }
+.manifesto .outline {
+  width: fit-content;
+  background: linear-gradient(90deg, var(--paper) calc(var(--fill, 0) * 1%), transparent calc(var(--fill, 0) * 1%));
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* Hero: canvas WebGL da transição entre coleções */
+.lighttable-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; opacity: 0; pointer-events: none; }
+.lighttable-gl.on { opacity: 1; }
+.lighttable-open { z-index: 2; }
+
+/* Lightbox: clone da miniatura usado na transição */
+.flip-ghost { position: absolute; z-index: 5; pointer-events: none; transform-origin: 50% 50%; will-change: transform; }
+.manifesto .outline { padding-block: .16em; margin-block: -.16em; } /* o fundo recortado no texto também cobre os acentos */
+.manifesto .small-line { word-spacing: .05em; }
